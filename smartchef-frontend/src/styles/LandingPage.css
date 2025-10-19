@@ -1,0 +1,252 @@
+/* Estilos para el contenedor principal de la página de aterrizaje */
+.landing-container {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #333;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Se elimina 'overflow-x: hidden' que impedía el funcionamiento de 'position: sticky' */
+}
+
+/* El contenido principal que sí tendrá un ancho máximo y se centrará */
+.landing-main {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto; /* Centra el bloque de contenido principal */
+  padding: 0 20px 40px 20px;
+  text-align: center;
+  z-index: 1; 
+}
+
+/* --- SECCIÓN HERO --- */
+.hero-section {
+  padding: 60px 20px;
+  margin-top: 40px; /* Margen para separar del header fijo */
+  margin-bottom: 40px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.hero-section h1, .hero-section p, .hero-section .hero-buttons {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 16px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+  color: #f0f0f0;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* --- BOTONES GENERALES --- */
+.btn {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+  background-color: #f39c12;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #e67e22;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333;
+  border: none;
+}
+
+.btn-secondary:hover {
+  background-color: #ffffff;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* --- ESTILOS PARA LA SECCIÓN DE CARACTERÍSTICAS --- */
+.section-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #FFB820;
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.feature-item {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+}
+
+.feature-item h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.feature-item p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #666;
+  max-width: 300px;
+}
+
+/* --- SECCIÓN DE AUTENTICACIÓN RÁPIDA --- */
+.auth-wrapper {
+  width: 100vw;
+  padding: 50px 20px;
+  margin-top: 40px;
+  background-color: rgba(235, 169, 29, 0.3);
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+}
+
+.auth-section {
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background-color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  gap: 10px;
+}
+
+.auth-btn:hover {
+  border-color: #ccc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.auth-btn.email {
+  background-color: #f39c12;
+  color: white;
+  border: none;
+}
+.auth-btn.facebook {
+  background-color: #3b5998;
+  color: white;
+  border: none;
+}
+
+.social-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.social-logins {
+  display: flex;
+  gap: 15px;
+}
+
+.social-logins .auth-btn {
+  flex: 1;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #667;
+  margin: 10px 0;
+}
+
+.separator .line {
+  flex-grow: 1;
+  border-bottom: 1px solid #ccc;
+}
+
+.separator span {
+  padding: 0 10px;
+}
+
+.guest-link {
+  color: #000000;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+  transition: color 0.2s;
+}
+
+.guest-link:hover {
+  color: #f39c12;
+}
